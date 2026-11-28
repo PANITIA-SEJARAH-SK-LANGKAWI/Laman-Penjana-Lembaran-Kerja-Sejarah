@@ -164,12 +164,11 @@ label.sp{border-top:2px dashed #cdb38a}
   <section class="panel p2" aria-labelledby="h-auto">
     <h2 id="h-auto"><span class="bd">2</span>Jadual Spesifikasi Ujian (JSU)</h2>
     <label class="chk"><input type="checkbox" id="o-jsu"> Guna JSU: tentukan bilangan item bagi setiap SP</label>
-    <p class="note">Tentukan jumlah soalan dan nisbah, kemudian tekan butang untuk mengagih secara automatik. Anda masih boleh ubah setiap sel.</p>
+    <p class="note">Tentukan jumlah soalan dan soalan diagih secara automatik. Anda masih boleh ubah setiap sel dalam jadual.</p>
     <div class="row" style="margin-top:8px"><label for="a-n" style="font-size:14px">Jumlah soalan</label><input id="a-n" type="number" min="4" max="200" value="30" style="width:70px;font:inherit;padding:5px;border:2px solid var(--line);border-radius:9px;text-align:center"><button class="btn sun sm" id="b-auto" type="button">Agih automatik</button></div>
     <p class="note" id="a-msg" role="status"></p>
     <div class="jbox" id="jsu-box" hidden>
-      <b style="font-size:13px">Nisbah bahagian (%)</b>
-      <div class="rt"><label>Objektif<input id="r-mcq" type="number" min="0" value="55"></label><label>Bergambar<input id="r-pic" type="number" min="0" value="10"></label><label>Betul/Salah<input id="r-tf" type="number" min="0" value="15"></label><label>Isian<input id="r-fill" type="number" min="0" value="20"></label></div>
+      <div class="rt" hidden><label>Objektif<input id="r-mcq" type="number" min="0" value="55"></label><label>Bergambar<input id="r-pic" type="number" min="0" value="10"></label><label>Betul/Salah<input id="r-tf" type="number" min="0" value="15"></label><label>Isian<input id="r-fill" type="number" min="0" value="20"></label></div>
       <b style="font-size:13px">Nisbah aras (%)</b>
       <div class="rt r3"><label>Mudah<input id="r-m" type="number" min="0" value="50"></label><label>Sederhana<input id="r-s" type="number" min="0" value="30"></label><label>Sukar<input id="r-k" type="number" min="0" value="20"></label></div>
       <div class="row"><button class="btn alt sm" id="b-jsu-eq" type="button">Agih semula</button><button class="btn alt sm" id="b-jsu-0" type="button">Kosongkan jadual</button></div>
