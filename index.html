@@ -193,7 +193,7 @@ label.sp{border-top:2px dashed #cdb38a}
     </div>
     <div class="fld" style="margin-top:10px"><label for="level">Aras soalan struktur</label>
       <select id="level"><option value="a">Asas (TP1 hingga TP2)</option><option value="s" selected>Sederhana (TP3 hingga TP4)</option><option value="k">Tinggi (TP5 hingga TP6)</option></select></div>
-    <p class="note">Dalam mod JSU, bahagian objektif, bergambar, betul/salah dan isian ikut jadual; bahagian lain ditetapkan 0.</p>
+    <p class="note">Dalam mod JSU, bilangan di sini dikunci dan mengikut jadual JSU (objektif, bergambar, betul/salah dan isian); bahagian lain ditetapkan 0. Nyahtanda JSU untuk menetapkan bilangan sendiri.</p>
   </section>
 
   <section class="panel p4" aria-labelledby="h-info">
@@ -1100,6 +1100,12 @@ $('o-jsu').onchange=()=>{const on=$('o-jsu').checked;$('jsu-box').hidden=!on;if(
 $('b-auto').onclick=()=>{$('o-jsu').checked=true;$('jsu-box').hidden=false;
   const N=Math.max(4,Math.min(200,parseInt($('a-n').value,10)||30));$('a-n').value=N;
   $('a-msg').textContent=autoJsu(N)};
+/* Kemas kini JSU secara langsung apabila jumlah soalan atau nisbah diubah */
+const CNT_IDS=['mcq','pic','tf','fill','match','pm','short','kbat'];
+function lockCounts(){const on=$('o-jsu').checked;CNT_IDS.forEach(t=>{const e=$('n-'+t);e.readOnly=on;e.style.opacity=on?'.55':'1';e.title=on?'Dikunci: bilangan ditentukan oleh JSU (bahagian 2)':''})}
+let jsuT;function jsuLive(now){clearTimeout(jsuT);const run=()=>{const v=parseInt($('a-n').value,10);if(!(v>=4))return;$('b-auto').click();if(last)gen(false)};if(now)run();else jsuT=setTimeout(run,800)}
+['a-n','r-mcq','r-pic','r-tf','r-fill','r-m','r-s','r-k'].forEach(id=>{$(id).addEventListener('input',()=>jsuLive(false));$(id).addEventListener('change',()=>jsuLive(true))});
+$('o-jsu').addEventListener('change',lockCounts);$('b-auto').addEventListener('click',lockCounts);lockCounts();
 tree.addEventListener('click',e=>{if(e.target.classList.contains('uc'))e.stopPropagation()});
 tree.addEventListener('change',e=>{const t=e.target;
   if(t.classList.contains('uc'))tree.querySelectorAll('.sc[data-u="'+t.dataset.u+'"]').forEach(x=>x.checked=t.checked);
@@ -1126,7 +1132,7 @@ const cnt=id=>Math.max(0,Math.min(+$(id).max,parseInt($(id).value,10)||0));
 let last=null;
 function gen(newSeed){
   const sps=new Set([...tree.querySelectorAll('.sc:checked')].map(e=>e.value));
-  if(!sps.size){$('status').textContent='Pilih sekurang-kurangnya satu Standard Pembelajaran di sebelah kiri.';return}
+  if(!sps.size){$('status').textContent='Pilih sekurang-kurangnya satu Standard Pembelajaran dalam panel tetapan.';return}
   if(newSeed||!gen.seed)gen.seed=Date.now()%2147483647;
   const c={sps,seed:gen.seed,school:$('i-school').value.trim(),guru:$('i-guru').value.trim(),kelas:$('i-kelas').value.trim(),minggu:$('i-minggu').value.trim(),extra:$('i-extra').value,
     n:{mcq:cnt('n-mcq'),pic:cnt('n-pic'),tf:cnt('n-tf'),fill:cnt('n-fill'),match:cnt('n-match'),pm:cnt('n-pm'),short:cnt('n-short'),kbat:cnt('n-kbat')},level:$('level').value,bank:$('o-bank').checked,tag:$('o-tag').checked};
