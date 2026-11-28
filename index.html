@@ -104,6 +104,40 @@ input[type=checkbox]{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ac
 .ws.bw svg.art{filter:grayscale(1) contrast(1.15)}
 @media print{.ws{border:0;box-shadow:none}}
 </style>
+<style id="funky">
+:root{--ac:#0b8f8f;--ac2:#d7f4f1;--ac3:#075e62;--ink:#2a1a12;--muted:#6b5547;--line:#2a1a12;--bg:#fdeec4;--sun:#ffc233;--pink:#ff6b4a;--sky:#ffdf8a}
+body[data-y="5"]{--ac:#c8421f;--ac2:#ffe0d6;--ac3:#8a2a10}
+body[data-y="6"]{--ac:#6b3fa0;--ac2:#eadcff;--ac3:#43226d}
+body{background-color:#fdeec4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Crect width='260' height='260' fill='none'/%3E%3Cg font-size='34' opacity='.9'%3E%3Ctext x='14' y='46' transform='rotate(-12 30 36)'%3E🏺%3C/text%3E%3Ctext x='150' y='40' transform='rotate(10 165 30)'%3E📜%3C/text%3E%3Ctext x='84' y='124' transform='rotate(-6 100 114)'%3E🏛️%3C/text%3E%3Ctext x='196' y='140' transform='rotate(14 210 130)'%3E⏳%3C/text%3E%3Ctext x='12' y='196' transform='rotate(8 30 186)'%3E🗺️%3C/text%3E%3Ctext x='120' y='232' transform='rotate(-10 135 222)'%3E👑%3C/text%3E%3Ctext x='206' y='236' transform='rotate(6 220 226)'%3E⚔️%3C/text%3E%3C/g%3E%3Ccircle cx='60' cy='96' r='7' fill='%23ff6b4a'/%3E%3Ccircle cx='226' cy='84' r='6' fill='%2300a6a6'/%3E%3Ccircle cx='36' cy='140' r='5' fill='%23ffc233'/%3E%3Cpath d='M170 92l14 0 -7 -12z' fill='%23ff6b4a'/%3E%3Cpath d='M96 176l16 0 -8 -14z' fill='%2300a6a6'/%3E%3Cpath d='M20 250q10-12 20 0t20 0' stroke='%23ffc233' stroke-width='4' fill='none'/%3E%3Cpath d='M166 190q10-12 20 0t20 0' stroke='%23ff6b4a' stroke-width='4' fill='none'/%3E%3C/svg%3E"),repeating-linear-gradient(135deg,rgba(255,107,74,.10) 0 14px,rgba(255,194,51,.14) 14px 28px);background-size:260px 260px,auto;background-attachment:fixed}
+header.top{background:radial-gradient(circle at 12% 120%,#ff6b4a 0 22%,transparent 23%),radial-gradient(circle at 92% -20%,#00a6a6 0 24%,transparent 25%),repeating-linear-gradient(-45deg,#ffc233 0 18px,#ffd45f 18px 36px);border-bottom:6px solid #2a1a12;text-align:right}
+header.top .in{margin-left:auto;margin-right:auto}
+header.top h1{font-family:'Georgia','Times New Roman',serif;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#2a1a12;text-shadow:3px 3px 0 #fff3c4,5px 5px 0 #ff6b4a}
+header.top p{margin-left:auto;color:#2a1a12;font-weight:600}
+header.top .bub{display:none}
+.wrap{grid-template-columns:minmax(0,1fr) minmax(0,450px)}
+.wrap>.stack{order:2}
+.wrap>section[aria-label="Pratonton"]{order:1}
+@media (max-width:920px){.wrap>.stack{order:1}.wrap>section[aria-label="Pratonton"]{order:2}}
+.panel{border:3px solid #2a1a12;border-radius:16px;box-shadow:6px 6px 0 #2a1a12;background:#fffaf0}
+.panel.p2,.panel.p3,.panel.p4{border-color:#2a1a12;box-shadow:6px 6px 0 #2a1a12}
+.panel h2{font-family:'Georgia','Times New Roman',serif;text-transform:uppercase;letter-spacing:.4px}
+.panel h2 .bd{border:3px solid #2a1a12;color:#2a1a12;background:#ffc233}
+.panel.p2 h2 .bd{background:#ff6b4a}.panel.p3 h2 .bd{background:#00a6a6}.panel.p4 h2 .bd{background:#c9a6ff}
+.tab{border:3px solid #2a1a12;box-shadow:3px 3px 0 #2a1a12}
+.tab[aria-selected=true]{background:#ff6b4a;border-color:#2a1a12;color:#2a1a12}
+.btn{border:3px solid #2a1a12;color:#fff;box-shadow:4px 4px 0 #2a1a12}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #2a1a12}
+.btn.alt{background:#fffaf0;color:#2a1a12;border:3px solid #2a1a12;box-shadow:4px 4px 0 #2a1a12}
+.btn.sun{background:#ffc233;color:#2a1a12;box-shadow:4px 4px 0 #2a1a12}
+details.un{border:3px solid #2a1a12;border-left:10px solid var(--tc,var(--ac));background:#fffdf7}
+label.sp{border-top:2px dashed #cdb38a}
+.status{background:#fff;border:3px solid #2a1a12;box-shadow:4px 4px 0 #2a1a12;color:#2a1a12}
+.cta{background:linear-gradient(0deg,#fdeec4 70%,transparent)}
+.cta .row{background:#fffaf0;border:3px solid #2a1a12;box-shadow:5px 5px 0 #2a1a12}
+.fld input,.fld select,.fld textarea,.cnts input,.rt input,.jt input{border:2px solid #2a1a12;background:#fff}
+.jbox{border:3px dashed #2a1a12;background:#fff7e0}
+.paper{border:3px solid #2a1a12;box-shadow:8px 8px 0 #2a1a12;background:#fff}
+</style>
 </head>
 <body data-y="4">
 <header class="top">
@@ -117,7 +151,8 @@ input[type=checkbox]{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ac
 <main class="wrap">
 <div class="stack">
   <section class="panel" aria-labelledby="h-sp">
-    <h2 id="h-sp"><span class="bd">1</span>Pilih Standard Pembelajaran</h2>
+    <h2 id="h-sp"><span class="bd">1</span>Pilih tahun dan Standard Pembelajaran</h2>
+    <div class="tabs" id="years" role="tablist" aria-label="Tahun"></div>
     <div class="row" style="margin-bottom:10px">
       <button class="btn alt sm" id="b-all" type="button">Pilih semua</button>
       <button class="btn alt sm" id="b-none" type="button">Kosongkan</button>
@@ -182,11 +217,11 @@ input[type=checkbox]{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ac
   <div class="cta"><div class="row">
     <button class="btn" id="b-gen" type="button">Jana lembaran kerja</button>
     <button class="btn alt" id="b-reshuffle" type="button">Jana soalan lain</button>
+    <button class="btn sun" id="b-docx" type="button" hidden>Muat turun Word (.docx)</button>
   </div></div>
 </div>
 
 <section aria-label="Pratonton">
-  <div class="row" style="margin:0 0 10px;align-items:center;gap:10px"><b style="font-size:15px">Tahun:</b><div class="tabs" id="years" role="tablist" aria-label="Tahun"></div></div>
   <div id="status" class="status" role="status"></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-sheet" aria-selected="true" type="button">Lembaran murid</button>
@@ -196,7 +231,6 @@ input[type=checkbox]{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ac
     <button class="btn alt sm" id="b-copy" hidden type="button">Salin teks</button>
     <button class="btn sm" id="b-dl" type="button" hidden>Muat turun (sedia cetak)</button>
     <button class="btn sm sun" id="b-pdf" type="button" hidden>Jana PDF</button>
-    <button class="btn sm" id="b-docx" type="button" hidden>Muat turun Word (.docx)</button>
   </div>
   <p class="note" id="msg" style="margin:0 0 8px"></p>
   <div class="paper"><div id="sheet" class="ws"></div><div id="key" class="ws" hidden></div></div>
